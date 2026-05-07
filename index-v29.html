@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>وين يروح راتبي؟ | نظام إنقاذ الراتب</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#00C896;--gd:#00A87E;--gb:rgba(0,200,150,.09);--gbr:rgba(0,200,150,.22);
+  --r:#E84560;--rb:rgba(232,69,96,.08);--y:#F59E0B;--yb:rgba(245,158,11,.09);
+  --bg:#FAFBFC;--bg2:#F3F5F8;--card:#FFF;
+  --b1:rgba(0,0,0,.07);--b2:rgba(0,0,0,.12);
+  --t:#1A1F2E;--m:#5A6B7A;--m2:#8A9BAA;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--t);direction:rtl;overflow-x:hidden;line-height:1.6}
+@keyframes glow{0%,100%{box-shadow:0 5px 22px rgba(0,200,150,.3)}50%{box-shadow:0 8px 30px rgba(0,200,150,.5)}}
+@keyframes pulse-red{0%,100%{box-shadow:0 0 0 0 rgba(232,69,96,.4)}50%{box-shadow:0 0 0 8px rgba(232,69,96,.0)}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ao{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.ao.v{opacity:1;transform:translateY(0)}
+.cd-wrap{background:linear-gradient(90deg,#E84560,#c73350,#E84560);padding:0;overflow:hidden;border-bottom:2px solid #a02040;position:sticky;top:0;z-index:400;}
+.cd-inner{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 16px;flex-wrap:wrap;}
+.cd-label{font-size:12px;font-weight:800;color:rgba(255,255,255,.9);letter-spacing:.5px;white-space:nowrap;}
+.cd-label span{color:#fff;animation:pulse-red 1.5s infinite}
+.cd-blocks{display:flex;align-items:center;gap:6px;direction:ltr;}
+.cd-unit{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:5px 10px;min-width:52px;}
+.cd-num{font-size:22px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;line-height:1;font-feature-settings:"tnum";}
+.cd-lbl{font-size:9px;color:rgba(255,255,255,.7);font-weight:700;letter-spacing:.5px;margin-top:2px}
+.cd-sep{font-size:20px;font-weight:900;color:#fff;margin-top:-8px;opacity:.8}
+.cd-cta{background:#fff;color:#E84560;font-family:'Tajawal',sans-serif;font-size:12px;font-weight:800;padding:7px 16px;border-radius:99px;border:none;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s;}
+.cd-cta:hover{background:rgba(255,255,255,.88)}
+.nav{position:sticky;top:55px;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:rgba(250,251,252,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--b2)}
+.logo{font-size:15px;font-weight:900;color:var(--t)}.logo em{color:var(--g);font-style:normal}
+.nbtn{background:var(--g);color:#fff;font-family:'Tajawal',sans-serif;font-size:12px;font-weight:800;padding:8px 18px;border-radius:99px;border:none;cursor:pointer;text-decoration:none;transition:background .2s}
+.nbtn:hover{background:var(--gd)}
+.ticker-wrap{background:var(--r);overflow:hidden;padding:6px 0}
+.ticker-track{display:flex;width:max-content;animation:ticker 20s linear infinite}
+.ticker-wrap:hover .ticker-track{animation-play-state:paused}
+.ticker-item{font-size:11px;font-weight:800;color:#fff;white-space:nowrap;padding:0 30px;opacity:.95}
+.ticker-item::before{content:'🔥 ';margin-left:4px}
+.s{padding:52px 20px}.sa{background:var(--bg2)}.w{max-width:480px;margin:0 auto}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--gb);border:1px solid var(--gbr);color:var(--g);font-size:11px;font-weight:800;padding:5px 13px;border-radius:99px;margin-bottom:16px}
+.h1{font-size:clamp(25px,6.5vw,33px);font-weight:900;color:var(--t);line-height:1.22;margin-bottom:12px}
+.h1 em{color:var(--g);font-style:normal}
+.h2{font-size:clamp(19px,5vw,25px);font-weight:900;color:var(--t);line-height:1.3;margin-bottom:8px}
+.sub{font-size:14px;color:var(--m);line-height:1.75;margin-bottom:24px}.sub b{color:var(--t)}
+.hero{padding:46px 20px 54px;background:linear-gradient(155deg,#fff 0%,#eef9f5 100%);text-align:center;border-bottom:1px solid var(--b2)}
+.btns{display:flex;flex-direction:column;gap:9px;max-width:300px;margin:0 auto 24px}
+.bmain{display:block;padding:15px 20px;background:var(--g);color:#fff;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:900;border:none;border-radius:13px;cursor:pointer;text-decoration:none;text-align:center;animation:glow 2.8s infinite;transition:background .2s,transform .18s}
+.bmain:hover{background:var(--gd);transform:translateY(-2px)}
+.bghost{display:block;padding:11px 20px;background:transparent;color:var(--m);font-family:'Tajawal',sans-serif;font-size:13px;font-weight:600;border:1.5px solid var(--b2);border-radius:13px;text-decoration:none;text-align:center;transition:all .2s;cursor:pointer;}
+.bghost:hover{color:var(--t);border-color:var(--g)}
+.trust{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--m);font-weight:600}
+.trust span{display:flex;align-items:center;gap:4px}
+.pains{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.pc{background:var(--card);border:1px solid var(--b2);border-right:3px solid var(--r);border-radius:13px;padding:15px;display:flex;gap:11px;align-items:flex-start;box-shadow:0 1px 5px rgba(0,0,0,.04)}
+.pi{font-size:19px;flex-shrink:0;padding-top:1px}
+.pt{font-size:14px;font-weight:800;color:var(--t);margin-bottom:3px}
+.pd{font-size:13px;color:var(--m);line-height:1.6}.pd b{color:var(--r)}
+.bridge{background:linear-gradient(135deg,var(--gb),rgba(0,200,150,.03));border:1.5px solid var(--gbr);border-radius:13px;padding:16px;text-align:center}
+.bm{font-size:15px;font-weight:900;color:var(--g);margin-bottom:3px}
+.bs{font-size:12px;color:var(--m)}
+.tools{display:flex;flex-direction:column;gap:13px}
+.tool{background:var(--card);border:1px solid var(--b2);border-radius:14px;padding:17px;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:border-color .2s}
+.tool:hover{border-color:var(--gbr)}
+.th{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.tic{width:38px;height:38px;border-radius:10px;background:var(--gb);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.tn{font-size:14px;font-weight:800;color:var(--t)}
+.td{font-size:13px;color:var(--m);line-height:1.6;margin-bottom:10px}
+.exs{display:flex;flex-direction:column;gap:6px}
+.ex{background:var(--bg2);border-right:2px solid var(--g);border-radius:8px;padding:8px 11px;font-size:12px;color:var(--m);line-height:1.6}
+.ex b{color:var(--gd);font-weight:800}.etag{font-size:10px;font-weight:800;color:var(--m2);margin-bottom:2px;letter-spacing:.4px}
+.bl{display:flex;flex-direction:column;gap:9px}
+.bc{background:var(--card);border:1px solid var(--b2);border-radius:13px;padding:15px;display:flex;gap:11px;align-items:flex-start;box-shadow:0 1px 5px rgba(0,0,0,.04)}
+.bi{font-size:22px;flex-shrink:0}
+.bn{font-size:14px;font-weight:800;color:var(--t);display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+.bdg{font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px}
+.dg{background:var(--gb);color:var(--g)}.dy{background:var(--yb);color:var(--y)}.dr{background:var(--rb);color:var(--r)}
+.bch{display:flex;flex-direction:column;gap:3px;margin-top:5px}
+.bch div{font-size:12px;color:var(--m);display:flex;align-items:center;gap:5px}
+.bch div::before{content:'✓';color:var(--g);font-weight:900;flex-shrink:0}
+.gbox{background:linear-gradient(135deg,#fff9e6,#fffcf0);border:2px solid rgba(245,158,11,.22);border-radius:16px;padding:24px 20px;text-align:center}
+.gic{font-size:42px;margin-bottom:10px;display:block}
+.gt{font-size:18px;font-weight:900;color:var(--t);margin-bottom:8px}
+.gd{font-size:13px;color:var(--m);line-height:1.8;margin-bottom:14px}.gd b{color:var(--t)}
+.gh{background:var(--gb);border:1.5px solid var(--gbr);border-radius:10px;padding:12px 15px;font-size:13px;font-weight:700;color:var(--gd);line-height:1.6}
+.pbox{background:var(--card);border:2px solid var(--gbr);border-radius:18px;padding:28px 20px;text-align:center;box-shadow:0 4px 20px rgba(0,200,150,.09);max-width:370px;margin:0 auto}
+.pold{font-size:16px;font-weight:700;color:var(--m2);text-decoration:line-through;margin-bottom:4px}
+.psave{display:inline-block;background:var(--rb);border:1px solid rgba(232,69,96,.2);color:var(--r);font-size:11px;font-weight:800;padding:4px 11px;border-radius:99px;margin-bottom:8px}
+.pnow{font-size:52px;font-weight:900;color:var(--g);line-height:1;margin-bottom:4px}
+.pnote{font-size:13px;color:var(--m);margin-bottom:22px}.pnote b{color:var(--y);font-weight:800}
+.pbtn{display:block;width:100%;padding:16px 20px;background:var(--g);color:#fff;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:900;border:none;border-radius:13px;cursor:pointer;text-decoration:none;text-align:center;animation:glow 2.8s infinite;transition:background .2s,transform .18s;margin-bottom:14px}
+.pbtn:hover{background:var(--gd);transform:translateY(-2px)}
+.pts{display:flex;flex-direction:column;gap:7px;margin-top:16px}
+.ptr{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--m)}.ptr .ic{font-size:14px;flex-shrink:0}
+.pcd-wrap{background:linear-gradient(135deg,#fff5f7,#fff0f3);border:1.5px solid rgba(232,69,96,.2);border-radius:12px;padding:12px 16px;margin-bottom:18px;text-align:center;}
+.pcd-label{font-size:11px;font-weight:800;color:var(--r);margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:5px}
+.pcd-blocks{display:flex;align-items:center;justify-content:center;gap:5px;direction:ltr}
+.pcd-unit{background:#fff;border:1px solid rgba(232,69,96,.15);border-radius:6px;padding:4px 8px;min-width:44px;text-align:center}
+.pcd-num{font-size:18px;font-weight:900;color:var(--r);line-height:1;font-variant-numeric:tabular-nums}
+.pcd-lbl{font-size:8px;color:var(--m2);font-weight:700;letter-spacing:.4px}
+.pcd-sep{font-size:16px;font-weight:900;color:var(--r);opacity:.5;margin-top:-6px}
+.fl{display:flex;flex-direction:column;gap:7px}
+.fi{background:var(--card);border:1px solid var(--b2);border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.fq{width:100%;padding:14px 17px;background:none;border:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:right;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;color:var(--t);transition:background .18s}
+.fq:hover{background:var(--bg2)}.fq .ar{font-size:11px;color:var(--m2);transition:transform .25s;flex-shrink:0;margin-right:8px}
+.fq.open .ar{transform:rotate(180deg)}
+.fa{max-height:0;overflow:hidden;transition:max-height .3s ease}.fa.open{max-height:200px}
+.fai{padding:0 17px 14px;font-size:13px;color:var(--m);line-height:1.75}.fai b{color:var(--gd)}
+.stk{display:none;position:fixed;bottom:0;left:0;right:0;padding:10px 16px 12px;background:rgba(250,251,252,.97);backdrop-filter:blur(14px);border-top:1px solid var(--b2);z-index:200}
+.stk a{display:block;width:100%;padding:13px;background:var(--g);color:#fff;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:900;border-radius:12px;text-align:center;text-decoration:none}
+@media(max-width:600px){.stk{display:block}}
+.ft{background:var(--t);padding:26px 20px;text-align:center}
+.ftl{font-size:15px;font-weight:900;color:#fff;margin-bottom:5px}.ftl em{color:var(--g);font-style:normal}
+.ftc{font-size:11px;color:rgba(255,255,255,.4);line-height:1.8}
+.ftw{font-size:11px;color:rgba(232,69,96,.7);font-weight:700;margin-top:4px}
+@media(max-width:400px){.cd-label{display:none}.cd-num{font-size:18px}.cd-unit{min-width:44px;padding:4px 7px}}
+</style>
+</head>
+<body>
+
+<!-- COUNTDOWN BANNER -->
+<div class="cd-wrap">
+<div class="cd-inner">
+<span class="cd-label">⏰ العرض ينتهي في:</span>
+<div class="cd-blocks">
+<div class="cd-unit"><div class="cd-num" id="days">0</div><div class="cd-lbl">يوم</div></div>
+<div class="cd-sep">:</div>
+<div class="cd-unit"><div class="cd-num" id="hours">0</div><div class="cd-lbl">ساعة</div></div>
+<div class="cd-sep">:</div>
+<div class="cd-unit"><div class="cd-num" id="minutes">0</div><div class="cd-lbl">دقيقة</div></div>
+<div class="cd-sep">:</div>
+<div class="cd-unit"><div class="cd-num" id="seconds">0</div><div class="cd-lbl">ثانية</div></div>
+</div>
+<button class="cd-cta" onclick="window.location.href='https://salla.sa/wayniratbi'">اشتر الآن</button>
+</div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+<div class="logo">وين <em>يروح</em> راتبي</div>
+<button class="nbtn" onclick="window.location.href='https://salla.sa/wayniratbi'">ابدأ الآن</button>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+<div class="ticker-track">
+<span class="ticker-item">🔥 +2,300 اشتروا | ⭐ 4.8/5 من 1,200 | ✓ 96% رضا</span>
+<span class="ticker-item">🔥 +2,300 اشتروا | ⭐ 4.8/5 من 1,200 | ✓ 96% رضا</span>
+</div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+<div class="w">
+<div class="chip">✨ الحل الأول والوحيد</div>
+<h1>راتبك <em>مو ناقص</em><br>أنت اللي ما تعرف تقسمه</h1>
+<p class="sub">نظام ذكي يوزع راتبك بشكل صحيح ويحميك من الأخطاء المالية الشائعة</p>
+<div class="btns">
+<button class="bmain" onclick="window.location.href='https://salla.sa/wayniratbi'">نعم، أريد تغيير وضعي المالي</button>
+<button class="bghost" onclick="alert('سيتم توجيهك للنسخة المجانية')">أريد النسخة المجانية</button>
+</div>
+<div class="trust">
+<span>✓ ضمان 90 يوم</span>
+<span>✓ بدون بطاقة ائتمان</span>
+<span>✓ دعم 24/7</span>
+</div>
+</div>
+</section>
+
+<!-- PAIN POINTS -->
+<section class="s sa">
+<div class="w">
+<h2>المشاكل الحقيقية 😤</h2>
+<p class="sub">هذا أنت؟</p>
+<div class="pains">
+<div class="pc">
+<div class="pi">😰</div>
+<div>
+<div class="pt">الراتب ينتهي في منتصف الشهر</div>
+<div class="pd">تصرف <b>600 ريال</b> على القهوة و<b>4,800 ريال</b> على اشتراكات لا تستخدمها</div>
+</div>
+</div>
+<div class="pc">
+<div class="pi">😡</div>
+<div>
+<div class="pt">ديون تتراكم بدون خطة</div>
+<div class="pd">تدفع <b>فقط الفائدة</b> ولا تقترب من تسديد الأساس</div>
+</div>
+</div>
+<div class="pc">
+<div class="pi">😩</div>
+<div>
+<div class="pt">لا تعرف وين راح راتبك</div>
+<div class="pd">تنهي الشهر وما تعرف <b>أين صرفت المال</b></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BRIDGE -->
+<section class="s">
+<div class="w">
+<div class="bridge">
+<div class="bm">الخبر الجيد؟ 🎉</div>
+<div class="bs">كل هذا قابل للحل في 5 دقائق فقط!</div>
+</div>
+</div>
+</section>
+
+<!-- SOLUTION -->
+<section class="s sa">
+<div class="w">
+<h2>الحل: نظام ذكي 🧠</h2>
+<div class="tools">
+<div class="tool">
+<div class="th">
+<div class="tic">📊</div>
+<div class="tn">تقسيم ذكي للراتب</div>
+</div>
+<div class="td">نظام 50/30/20 المثبت عالمياً - 50% احتياجات، 30% رغبات، 20% ادخار</div>
+<div class="exs">
+<div class="etag">مثال عملي</div>
+<div class="ex">راتب 8,000 ريال → 4,000 احتياجات + 2,400 رغبات + <b>1,600 ادخار</b></div>
+</div>
+</div>
+
+<div class="tool">
+<div class="th">
+<div class="tic">🎯</div>
+<div class="tn">تشخيص الأخطاء</div>
+</div>
+<div class="td">يكتشف الأخطاء المالية الشائعة ويعطيك حل فوري</div>
+<div class="exs">
+<div class="etag">مثال عملي</div>
+<div class="ex">تصرف 600 ريال قهوة؟ → <b>توفير 18,000 ريال سنوياً</b></div>
+</div>
+</div>
+
+<div class="tool">
+<div class="th">
+<div class="tic">💪</div>
+<div class="tn">حاسبة كرة الثلج</div>
+</div>
+<div class="td">خطة فعالة لتسديد الديون بسرعة</div>
+<div class="exs">
+<div class="etag">مثال عملي</div>
+<div class="ex">ديون 50,000 ريال → تسديد في <b>18 شهر</b> بدل 5 سنوات</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="s">
+<div class="w">
+<div class="gbox">
+<div class="gic">🛡️</div>
+<div class="gt">ضمان 90 يوم</div>
+<div class="gd">إذا ما رضيت على النظام، <b>استرجع كل فلوسك</b> بدون أسئلة</div>
+<div class="gh">لا تخسر شيء - فقط جرب!</div>
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section class="s sa">
+<div class="w">
+<div class="pbox">
+<div class="pold">197 ريال</div>
+<div class="psave">خصم 75%</div>
+<div class="pnow">49 ريال</div>
+<div class="pnote">لمرة واحدة فقط (بدون اشتراك شهري)</div>
+
+<div class="pcd-wrap">
+<div class="pcd-label">⏰ الخصم ينتهي في:</div>
+<div class="pcd-blocks">
+<div class="pcd-unit"><div class="pcd-num" id="pdays">0</div><div class="pcd-lbl">يوم</div></div>
+<div class="pcd-sep">:</div>
+<div class="pcd-unit"><div class="pcd-num" id="phours">0</div><div class="pcd-lbl">ساعة</div></div>
+<div class="pcd-sep">:</div>
+<div class="pcd-unit"><div class="pcd-num" id="pminutes">0</div><div class="pcd-lbl">دقيقة</div></div>
+</div>
+</div>
+
+<button class="pbtn" onclick="window.location.href='https://salla.sa/wayniratbi'">اشتر الآن بـ 49 ريال</button>
+
+<div class="pts">
+<div class="ptr"><span class="ic">✓</span> الدليل الكامل PDF</div>
+<div class="ptr"><span class="ic">✓</span> شرح عملي لكل أداة</div>
+<div class="ptr"><span class="ic">✓</span> قصص نجاح حقيقية</div>
+<div class="ptr"><span class="ic">✓</span> خطة 90 يوم مفصلة</div>
+<div class="ptr"><span class="ic">✓</span> دعم 24/7</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="s">
+<div class="w">
+<h2>أسئلة شائعة ❓</h2>
+<div class="fl">
+<div class="fi">
+<button class="fq" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+<span>هل النظام يناسب راتبي المنخفض؟</span>
+<span class="ar">▼</span>
+</button>
+<div class="fa">
+<div class="fai">نعم! النظام يناسب أي راتب - من 2,000 إلى 100,000 ريال. الفكرة هي <b>توزيع ذكي</b> وليس مبلغ معين.</div>
+</div>
+</div>
+
+<div class="fi">
+<button class="fq" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+<span>هل يمكن استرجاع الفلوس؟</span>
+<span class="ar">▼</span>
+</button>
+<div class="fa">
+<div class="fai">نعم! <b>ضمان 90 يوم</b> - إذا ما رضيت، استرجع كل فلوسك بدون أسئلة.</div>
+</div>
+</div>
+
+<div class="fi">
+<button class="fq" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+<span>هل يحتاج تطبيق أو برنامج؟</span>
+<span class="ar">▼</span>
+</button>
+<div class="fa">
+<div class="fai">لا! كل شيء <b>أونلاين</b> - تفتح الدليل وتبدأ مباشرة. بسيط وسهل جداً.</div>
+</div>
+</div>
+
+<div class="fi">
+<button class="fq" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+<span>كم الوقت اللي أحتاجه؟</span>
+<span class="ar">▼</span>
+</button>
+<div class="fa">
+<div class="fai">فقط <b>5 دقائق</b> لتطبيق النظام. بعدها تبدأ ترى النتائج من أول شهر.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="s sa">
+<div class="w">
+<div class="hero" style="margin-top:0">
+<h2>لا تؤجل أكثر 🚀</h2>
+<p class="sub">كل يوم تؤجل = خسارة 260 ريال من راتبك</p>
+<div class="btns">
+<button class="bmain" onclick="window.location.href='https://salla.sa/wayniratbi'">ابدأ الآن بـ 49 ريال</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STICKY BUTTON -->
+<div class="stk">
+<a href="https://salla.sa/wayniratbi">اشتر الآن بـ 49 ريال ✓</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="ft">
+<div class="ftl">وين <em>يروح</em> راتبي</div>
+<div class="ftc">© 2026 جميع الحقوق محفوظة</div>
+<div class="ftw">⚠️ هذا عرض محدود الوقت</div>
+</footer>
+
+<script>
+function updateCountdown() {
+  const endDate = new Date('2026-04-17T23:59:59').getTime();
+  const now = new Date().getTime();
+  const distance = endDate - now;
+
+  if (distance < 0) {
+    document.getElementById('days').textContent = '0';
+    document.getElementById('hours').textContent = '0';
+    document.getElementById('minutes').textContent = '0';
+    document.getElementById('seconds').textContent = '0';
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById('days').textContent = String(days).padStart(2, '0');
+  document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+  document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+  document.getElementById('pdays').textContent = String(days).padStart(2, '0');
+  document.getElementById('phours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('pminutes').textContent = String(minutes).padStart(2, '0');
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+document.querySelectorAll('.ao').forEach(el => {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('v');
+      }
+    });
+  });
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
